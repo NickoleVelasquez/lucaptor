@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Plantilla Diagnóstico</title>
+  <script src="tinymce/js/tinymce/tinymce.min.js"></script>
+  <script>
+    function exportar(tipo) {
+      const contenido = tinymce.get("editor").getContent();
+      if (window.pywebview) {
+        if (tipo === 'pdf') {
+          window.pywebview.api.exportar_pdf(contenido);
+        } else if (tipo === 'docx') {
+          window.pywebview.api.exportar_docx(contenido);
+        }
+      } else {
+        alert("pywebview no está disponible.");
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      tinymce.init({
+        selector: '#editor',
+        height: 700,
+        plugins: 'lists link image table',
+        toolbar: 'undo redo | styles | bold italic underline | alignleft aligncenter alignright | bullist numlist | link image table',
+        menubar: false
+      });
+    });
+  </script>
+</head>
+<body>
+  <h2>Resultado del análisis</h2>
+
+  <div style="margin-bottom: 10px;">
+    <button onclick="exportar('docx')">💾 Guardar como Word</button>
+    <button onclick="exportar('pdf')">📤 Exportar como PDF</button>
+  </div>
+
+  <textarea id="editor">
+    <p><strong>Nombre del paciente:</strong> {{nombre_completo}}</p>
+    <p><strong>Identificación:</strong> {{numero_id}} ({{tipo_id}})</p>
+    <p><strong>Correo:</strong> {{email}}</p>
+    <p><strong>Teléfono:</strong> {{telefono}}</p>
+    <p><strong>Ciudad:</strong> {{residencia}}</p>
+    <p><strong>Dirección:</strong> {{direccion}}</p>
+    <p><strong>Fecha del examen:</strong> {{fecha}}</p>
+    <h3>Imágenes del Examen:</h3>
+    {{imagenes}}
+    <h3>Observaciones:</h3>
+    <p>Escriba aquí las observaciones médicas...</p>
+  </textarea>
+</body>
+</html>
+

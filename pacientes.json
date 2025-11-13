@@ -1,0 +1,15 @@
+{
+    "DFMEDIKAL": {
+        "1": {
+            "nombre_completo": "1",
+            "tipo_id": "CC",
+            "numero_id": "1",
+            "email": "1",
+            "telefono": "1",
+            "residencia": "1",
+            "direccion": "1",
+            "ruta_carpeta": "C:/Users/jenic/Downloads\\Pacientes\\1_CC_1",
+            "ruta_examenes": "C:/Users/jenic/Downloads\\Pacientes\\1_CC_1\\Examenes"
+        }
+    }
+}
